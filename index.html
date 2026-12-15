@@ -1,253 +1,52 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Marin Sakamoto — Artist working in oil painting, cells, tissue, life and consciousness.">
-<title>Marin Sakamoto — Artist</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;450;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* =========================================================
-   TYPE SETTINGS — edit these three variables to customise.
-   Keep the font names in quotation marks.
-   ========================================================= */
-:root{
-  --font-display:"Manrope", sans-serif;
-  --font-body:"DM Sans", sans-serif;
-  --font-meta:"DM Mono", monospace;
-
-  --paper:#f2f0e9;
-  --ink:#171816;
-  --muted:#77786f;
-  --line:#c9c7be;
-  --accent:#7c302c;
-  --gutter:clamp(20px,4.2vw,68px);
-  --small:11px;
-  --body:13px;
-  --title:clamp(36px,5.3vw,76px);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-.site-shell{max-width:1800px;margin:auto;overflow:hidden}
-.mono,.eyebrow,.nav-index,.work-meta,.footer-meta{font-family:var(--font-meta);font-size:var(--small);letter-spacing:.045em;text-transform:uppercase}
-.topbar{height:64px;padding:0 var(--gutter);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-family:var(--font-display);font-size:15px;font-weight:600;letter-spacing:-.045em}
-.brand span{color:var(--accent)}
-.nav{display:flex;gap:clamp(16px,3vw,42px);align-items:center}
-.nav a{font-size:11px;letter-spacing:.02em;color:#55564f;transition:color .2s}
-.nav a:hover{color:var(--accent)}
-.lang{border:0;background:none;padding:5px 0;color:var(--accent);cursor:pointer;font-family:var(--font-meta);font-size:10px}
-.hero{padding:clamp(44px,7vw,100px) var(--gutter) 0}
-.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:28px}
-.hero-top p{max-width:250px;margin:0;color:var(--muted);font-size:12px;line-height:1.7}
-.hero-title{font-family:var(--font-display);font-size:var(--title);line-height:.88;letter-spacing:-.085em;font-weight:500;margin:0 0 34px;max-width:1250px}
-.hero-title .second{display:block;margin-left:clamp(22px,15vw,230px)}
-.hero-title em{font-style:normal;color:var(--accent)}
-.hero-art{height:min(66vw,760px);min-height:360px;position:relative;background:#171816;overflow:hidden}.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block}
-.art-placeholder{position:absolute;inset:0;background:
- radial-gradient(ellipse at 52% 48%,rgba(109,50,44,.55) 0 9%,transparent 9.5%),
- radial-gradient(ellipse at 48% 53%,rgba(36,44,39,.72) 0 17%,transparent 17.5%),
- radial-gradient(ellipse at 55% 45%,rgba(174,151,127,.85) 0 27%,transparent 27.5%),
- radial-gradient(ellipse at 47% 55%,rgba(91,99,82,.8) 0 38%,transparent 38.5%),
- linear-gradient(125deg,#c9c1b3,#e2ded3 48%,#aaa99b);
- filter:saturate(.68)}
-.art-placeholder:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(118deg,transparent 0 7px,rgba(255,255,255,.07) 8px,transparent 10px);mix-blend-mode:screen}
-.hero-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:1}
-.art-caption{position:absolute;z-index:2;left:22px;bottom:18px;color:#fff;text-shadow:0 1px 8px #333;font-family:var(--font-meta);font-size:10px;letter-spacing:.06em}
-.hero-index{position:absolute;right:22px;top:18px;z-index:2;color:#fff;text-shadow:0 1px 8px #333}
-.hero-foot{display:flex;justify-content:space-between;padding:12px 0 0;border-bottom:1px solid var(--line);padding-bottom:26px;color:var(--muted)}
-.section{padding:clamp(72px,10vw,140px) var(--gutter)}
-.section-head{display:grid;grid-template-columns:1fr 2fr;gap:30px;margin-bottom:42px;align-items:start}
-.section-no{color:var(--accent)}
-.section-title{font-family:var(--font-display);font-size:clamp(26px,3.4vw,46px);font-weight:500;letter-spacing:-.065em;line-height:1.02;margin:0}
-.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw;margin-left:33.33%}
-.statement{font-size:clamp(15px,1.5vw,19px);line-height:1.75;max-width:580px;margin:0}
-.statement em{font-style:normal;color:var(--accent)}
-.statement-note{font-size:12px;color:var(--muted);max-width:300px;margin:0}
-.works{padding-top:30px}
-.works-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:62px 18px}
-.work{grid-column:span 4}
-.work:nth-child(2){grid-column:6 / span 4;margin-top:100px}
-.work:nth-child(3){grid-column:2 / span 4}
-.work:nth-child(4){grid-column:8 / span 4;margin-top:60px}
-.work:nth-child(n+5){grid-column:span 3;margin-top:0}
-.work:nth-child(n+5) .work-image{aspect-ratio:1/1}
-.work-subtitle{font-family:var(--font-meta);font-size:9px;letter-spacing:.02em;color:var(--muted);font-weight:400}
-.work-image{aspect-ratio:4/5;position:relative;overflow:hidden;background:#d5d1c7}
-.work:nth-child(2) .work-image{aspect-ratio:1/1}
-.work:nth-child(3) .work-image{aspect-ratio:4/5}
-.work:nth-child(4) .work-image{aspect-ratio:3/4}
-.work-image:before{content:"";position:absolute;inset:0;background:
- radial-gradient(ellipse at 45% 45%,rgba(75,48,43,.65) 0 13%,transparent 13.5%),
- radial-gradient(ellipse at 56% 54%,rgba(130,133,112,.8) 0 28%,transparent 28.5%),
- radial-gradient(ellipse at 45% 50%,rgba(193,175,150,.9) 0 43%,transparent 43.5%),
- linear-gradient(145deg,#b9b4a8,#e2ddd1);filter:saturate(.62)}
-.work:nth-child(2) .work-image:before{background:radial-gradient(ellipse at 50% 50%,#6d3935 0 10%,transparent 10.5%),radial-gradient(ellipse at 50% 50%,#a79b87 0 28%,transparent 28.5%),linear-gradient(135deg,#d8d1c4,#777d70)}
-.work:nth-child(3) .work-image:before{background:radial-gradient(ellipse at 48% 55%,#4a5146 0 18%,transparent 18.5%),radial-gradient(ellipse at 48% 55%,#a98c78 0 36%,transparent 36.5%),linear-gradient(135deg,#ded8cb,#aaa79b)}
-.work:nth-child(4) .work-image:before{background:radial-gradient(ellipse at 52% 46%,#803e36 0 12%,transparent 12.5%),radial-gradient(ellipse at 52% 46%,#c4b29a 0 30%,transparent 30.5%),linear-gradient(145deg,#9b9d8d,#ded8cc)}
-.work-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.work-meta{display:flex;justify-content:space-between;margin-top:12px;color:var(--muted)}
-.work-title{font-family:var(--font-display);font-size:17px;font-weight:500;letter-spacing:-.035em;margin:5px 0 0}
-.statement-section{background:#e7e4db}
-.statement-layout{display:grid;grid-template-columns:1fr 2fr;gap:30px}
-.statement-large{font-family:var(--font-display);font-size:clamp(24px,3.6vw,48px);letter-spacing:-.055em;line-height:1.17;max-width:800px;margin:0}
-.statement-large em{font-style:normal;color:var(--accent)}
-.bio-layout{display:grid;grid-template-columns:1fr 2fr;gap:30px}
-.bio-copy{max-width:650px;font-size:13px;line-height:1.85}
-.bio-copy p{margin:0 0 18px}
-.exhibitions{border-top:1px solid var(--line)}
-.ex-row{display:grid;grid-template-columns:1fr 2fr 1fr;gap:20px;padding:17px 0;border-bottom:1px solid var(--line);font-size:12px}
-.ex-row span:last-child{text-align:right;color:var(--muted)}
- 
-.archive-head{margin-top:58px;padding:13px 0;border-bottom:1px solid var(--line);color:var(--muted)}
-.archive-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px;align-items:start}
-.archive-grid figure{margin:0}
-.archive-grid img{display:block;width:100%;height:auto;background:#ddd}
-.archive-grid figcaption{display:flex;flex-direction:column;gap:3px;padding-top:9px;font-family:var(--font-meta);font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.contact{background:var(--ink);color:var(--paper);padding:clamp(70px,10vw,130px) var(--gutter)}
-.contact .section-no{color:#c27b70}
-.contact-layout{display:grid;grid-template-columns:1fr 2fr;gap:30px}
-.contact-title{font-family:var(--font-display);font-size:clamp(40px,6.5vw,82px);line-height:.9;letter-spacing:-.08em;font-weight:500;margin:0 0 35px}
-.contact-title em{font-style:normal;color:#c27b70}
-.contact-link{display:inline-block;border-bottom:1px solid #8c8c83;padding-bottom:7px;font-size:13px}
-.footer{padding:20px var(--gutter);display:flex;justify-content:space-between;color:var(--muted);gap:20px}
-@media(max-width:700px){
- .topbar{height:58px}.nav{gap:13px}.nav a{font-size:10px}.nav a:nth-child(3){display:none}
- .hero{padding-top:55px}.hero-top{margin-bottom:24px}.hero-top p{max-width:150px;font-size:10px}
- .hero-title{font-size:clamp(43px,13vw,78px);margin-bottom:25px}.hero-title .second{margin-left:8vw}
- .hero-art{min-height:370px;height:112vw;max-height:570px}
- .section{padding-top:76px;padding-bottom:76px}.section-head,.statement-layout,.bio-layout,.contact-layout{grid-template-columns:1fr;gap:22px}
- .intro-grid{margin-left:0;grid-template-columns:1fr;gap:24px}
- .works-grid{grid-template-columns:1fr 1fr;gap:38px 12px}
- .work,.work:nth-child(2),.work:nth-child(3),.work:nth-child(4){grid-column:auto;margin-top:0}
- .work:nth-child(n+5){grid-column:auto;margin-top:0}
- .work-subtitle{display:block;margin-top:3px}
- .work:nth-child(2){margin-top:60px}.work:nth-child(3){margin-top:-30px}
- .work-title{font-size:15px}.work-meta{font-size:9px}
- .archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}\n .ex-row{grid-template-columns:70px 1fr;gap:10px}.ex-row span:last-child{grid-column:2;text-align:left}
- .footer{font-size:9px}.footer-meta{font-size:9px}
-}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0b"><meta name="description" content="SAKAMOTO MARIN — Artist working with oil painting, cells, tissue, life and consciousness.">
+<title>SAKAMOTO MARIN — Artist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-<div class="site-shell">
-<header class="topbar">
-  <a class="brand" href="#top">MARIN SAKAMOTO<span>®</span></a>
-  <nav class="nav" aria-label="Main navigation">
-    <a href="#works">Works</a><a href="#statement">Statement</a><a href="#about">About</a><a href="#contact">Contact</a>
-  </nav>
-  <button class="lang" id="langToggle" type="button" aria-label="Switch language">EN / JP</button>
-</header>
+<body id="top">
+<header class="top" id="topbar"><a class="brand" href="#top">SAKAMOTO MARIN</a><div class="topright"><span class="readout" id="readout">SCROLL 00%</span><button class="menubtn" id="menuButton" aria-expanded="false" aria-controls="menu"><span id="menuText">MENU</span><span class="hamb"><i></i><i></i></span></button></div></header>
+<div class="menu" id="menu" aria-hidden="true"><nav><a href="#top">INDEX</a><a href="#profile">PROFILE</a><a href="#works">WORKS</a><a href="#exhibitions">EXHIBITIONS</a><a href="#contact">CONTACT</a></nav><div class="menufoot mono"><span>SAKAMOTO MARIN / ARTIST</span><span>FUKUOKA, JAPAN</span></div></div>
+<main>
+<section class="hero" id="index"><div class="hero-top"><span class="eyebrow">ARTIST / OIL PAINTING</span><p>CELLS, TISSUE,<br>LIFE AND CONSCIOUSNESS.</p></div><h1 class="hero-title"><span>SAKAMOTO</span><span>MARIN<span class="dot">.</span></span></h1><div class="hero-img" id="heroImg"><img src="featured-work.jpeg" alt="Oil painting by SAKAMOTO MARIN"><div class="imglabel"><span>SELECTED PAINTING / DETAIL</span><span>FUKUOKA, JAPAN</span></div></div><div class="hero-bottom mono"><span>SCROLL TO EXPLORE</span><span>↓</span><span>01 — 07</span></div></section>
 
-<main id="top">
-<section class="hero">
-  <div class="hero-top">
-    <div class="eyebrow">Artist / Fukuoka, Japan</div>
-    <p>Oil painting, cells, tissue<br>and the conditions of being.</p>
-  </div>
-  <h1 class="hero-title">MARIN <span class="second">SAKAMOTO<em>.</em></span></h1>
-  <div class="hero-art" aria-label="Selected oil painting">
-    <img src="work-005-fire-band.jpg" alt="Oil painting with a band of intense red and orange cellular forms against deep blue fields">
-    <div class="hero-index mono">FIG. 001 / SELECTED WORK</div>
-    <div class="art-caption">OIL ON CANVAS / SELECTED WORK</div>
-  </div>
-  <div class="hero-foot mono"><span>Independent artist</span><span>Portfolio / 2026</span><span>Scroll to explore ↓</span></div>
-</section>
-
-<section class="section" id="works">
-  <div class="section-head">
-    <div class="eyebrow section-no">01 / Selected works</div>
-    <h2 class="section-title">Forms of life.<br>Traces of existence.</h2>
-  </div>
-  <div class="intro-grid">
-    <p class="statement">Working primarily with oil painting, Marin Sakamoto explores the relationship between <em>life, consciousness and the body</em> through cellular forms and the material language of painting.</p>
-    <p class="statement-note">Selected paintings. Titles and catalogue details will be added as the works are documented.</p>
-  </div>
-  <div class="works works-grid">
-    <article class="work"><div class="work-image"><img src="featured-work.jpeg" alt="Blue / Silver oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—001</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Blue / Silver</span></h3></article>
-    <article class="work"><div class="work-image"><img src="work-002.webp" alt="Cellular forms oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—002</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Cellular forms</span></h3></article>
-    <article class="work"><div class="work-image"><img src="work-003.webp" alt="Red / Ochre oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—003</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Red / Ochre</span></h3></article>
-    <article class="work"><div class="work-image"><img src="work-004.jpeg" alt="Blue-grey cells oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—004</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Blue-grey cells</span></h3></article>
-    <article class="work"><div class="work-image"><img src="work-005-fire-band.jpg" alt="Fire / Membrane oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—005</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Fire / Membrane</span></h3></article>
-    <article class="work"><div class="work-image"><img src="work-006-red-landscape.jpg" alt="Red landscape oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—006</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Red landscape</span></h3></article>
-    <article class="work"><div class="work-image"><img src="work-007-red-tissue.jpg" alt="Tissue study oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—007</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Tissue study</span></h3></article>
-    <article class="work"><div class="work-image"><img src="work-008-cellular-pair.webp" alt="Cellular pair oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—008</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Cellular pair</span></h3></article>
-    <article class="work"><div class="work-image"><img src="work-009-dark-pair.webp" alt="Dark pair oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—009</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Dark pair</span></h3></article>
-    <article class="work"><div class="work-image"><img src="work-010-green-circle.webp" alt="Green / Circular oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—010</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Green / Circular</span></h3></article>
-    <article class="work"><div class="work-image"><img src="work-011-blue-circle.webp" alt="Blue / Circular oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—011</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Blue / Circular</span></h3></article>
-    <article class="work"><div class="work-image"><img src="work-012-green-red-circle.webp" alt="Green-red / Circular oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—012</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Green-red / Circular</span></h3></article>
-    <article class="work"><div class="work-image"><img src="work-013-red-cell-detail.webp" alt="Red / Cellular detail oil painting by Marin Sakamoto" loading="lazy"></div><div class="work-meta"><span>MS—013</span><span>Oil on canvas</span></div><h3 class="work-title">Untitled <span class="work-subtitle">/ Red / Cellular detail</span></h3></article>
+<section class="floating-study" id="floatingStudy" aria-label="Floating artwork study">
+  <div class="floating-sticky">
+    <div class="floating-kicker mono"><span>01 / MATERIAL STUDY</span><span>SCROLL TO REVEAL</span></div>
+    <h2 class="floating-title" aria-label="Traces of existence"><span>Traces of</span><span><em>existence.</em></span></h2>
+    <div class="float-card float-a" data-float="-1.1"><img src="work-005-fire-band.jpg" alt="Oil painting detail, fire band"></div>
+    <div class="float-card float-b" data-float=".8"><img src="work-009-dark-pair.webp" alt="Oil painting detail, dark pair"></div>
+    <div class="float-card float-c" data-float="-0.55"><img src="work-013-red-cell-detail.webp" alt="Oil painting detail, red cellular form"></div>
+    <div class="float-card float-d" data-float="1.25"><img src="work-011-blue-circle.webp" alt="Oil painting detail, blue circular form"></div>
+    <div class="floating-caption mono"><span>CELLS / TISSUE / TIME</span><span id="floatProgress">SCROLL 00%</span></div>
   </div>
 </section>
 
-<section class="section statement-section" id="statement">
-  <div class="statement-layout">
-    <div class="eyebrow section-no">02 / Artist statement</div>
-    <p class="statement-large">“The cell is not merely a unit of life. It is a site where <em>existence, time and vulnerability</em> become visible.”</p>
-  </div>
-</section>
-
-<section class="section" id="about">
-  <div class="bio-layout">
-    <div class="eyebrow section-no">03 / About</div>
-    <div class="bio-copy">
-      <h2 class="section-title">Marin Sakamoto</h2>
-      <p>Marin Sakamoto is an oil painter based in Fukuoka, Japan. Her practice examines cellular structures, tissue and the fragile boundary between growth and decay.</p>
-      <p>Drawing on an interest in microscopic observation and the language of pathology, she approaches painting as a material process in which images emerge, accumulate and dissolve.</p>
-      <div class="mono" style="margin-top:32px;color:var(--muted)">Based in Fukuoka, Japan<br>Working internationally</div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="exhibitions" style="padding-top:0">
-  <div class="section-head">
-    <div class="eyebrow section-no">04 / Exhibitions</div>
-    <h2 class="section-title">Selected exhibitions</h2>
-  </div>
-  <div class="exhibitions">
-    <div class="ex-row"><span class="mono">2026</span><span>Still Me — tresol, Fukuoka, Japan / 10–20 July</span><span>Solo exhibition</span></div>
-    <div class="ex-row"><span class="mono">2025</span><span>無常 — Carbon Coffee, Fukuoka, Japan / 1–14 November</span><span>Solo exhibition</span></div>
-  </div>
-  <div class="archive-head mono">EXHIBITION MATERIALS / DOCUMENTATION</div>
-  <div class="archive-grid">
-    <figure><img src="exhibition-still-me-poster.webp" alt="Still Me solo exhibition poster"><figcaption><span>2026 / STILL ME</span><span>Exhibition poster</span></figcaption></figure>
-    <figure><img src="exhibition-still-me-reception.jpeg" alt="Still Me reception party poster"><figcaption><span>2026 / STILL ME</span><span>Reception announcement</span></figcaption></figure>
-    <figure><img src="exhibition-mujou-poster.jpeg" alt="Mujou solo exhibition poster at Carbon Coffee"><figcaption><span>2025 / MUJOU</span><span>Exhibition poster</span></figcaption></figure>
-    <figure><img src="exhibition-reception-2025.jpeg" alt="Reception and DJ event poster for Mujou exhibition"><figcaption><span>2025 / MUJOU</span><span>Reception announcement</span></figcaption></figure>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="contact-layout">
-    <div class="eyebrow section-no">05 / Contact</div>
-    <div>
-      <h2 class="contact-title">Let’s<br>stay <em>in touch.</em></h2>
-      <a class="contact-link" href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com ↗</a>
-      <p class="mono" style="color:#a7a79e;margin-top:42px">For exhibition, collaboration and acquisition enquiries.</p>
-    </div>
-  </div>
-</section>
-</main>
-<footer class="footer">
-  <span class="footer-meta">© 2026 Marin Sakamoto</span>
-  <span class="footer-meta">Independent artist / Japan</span>
-</footer>
-</div>
-<script>
-const toggle=document.getElementById('langToggle');
-let japanese=false;
-toggle.addEventListener('click',()=>{
-  japanese=!japanese;
-  document.documentElement.lang=japanese?'ja':'en';
-  toggle.textContent=japanese?'JP / EN':'EN / JP';
-  document.querySelector('.hero-top p').innerHTML=japanese?'油彩画、細胞、組織<br>そして存在の条件。':'Oil painting, cells, tissue<br>and the conditions of being.';
-  document.querySelector('.hero-foot').innerHTML=japanese?'<span>現代美術作家</span><span>ポートフォリオ / 2026</span><span>スクロールしてご覧ください ↓</span>':'<span>Independent artist</span><span>Portfolio / 2026</span><span>Scroll to explore ↓</span>';
-});
-</script>
-</body>
-</html>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>CELLS</span> / <span>TISSUE</span> / <span>MATTER</span> / <span>TIME</span> / <span>CONSCIOUSNESS</span> / <span>LIFE</span> / <span>DECAY</span> / <span>CELLS</span> / <span>TISSUE</span> / <span>MATTER</span> / <span>TIME</span> / <span>CONSCIOUSNESS</span> / <span>LIFE</span> / <span>DECAY</span> / </div></div>
+<section class="section" id="statement"><div class="sectionhead"><span class="eyebrow">01 / ARTIST STATEMENT</span><span class="note mono">AN ONGOING STUDY<br>OF EXISTENCE</span></div><div class="statement"><h2 class="reveal">Between<br><span>life and</span><br>death.</h2><div><p class="statement-copy reveal">I am interested in the relationship between <em>life and consciousness</em>. Through the structures of cells and tissue, I explore the fragile boundary between growth, transformation and decay.</p><p class="statement-jp reveal">細胞や組織の構造を手がかりに、生命と意識、生と死のあわいにある存在の不確かさを探っています。</p></div></div></section>
+<section class="observation" id="observation"><div class="obs-sticky"><div class="obshead mono"><span>02 / CELLULAR STUDY</span><span>SCROLL CONTROLLED VISUAL</span></div><div class="obsstage"><canvas id="cellCanvas" aria-label="Abstract cell division animation controlled by scrolling"></canvas><div class="obstitle">One becomes two.<small>DIVISION / TRANSFORMATION / TIME</small></div></div><div class="obsfoot"><span>OBSERVATION SEQUENCE</span><span id="phase">PHASE 00%</span><span>SCROLL TO PROGRESS</span></div><div class="progress"><span id="progressBar"></span></div></div></section>
+<section class="section profile" id="profile"><div class="profilegrid"><span class="eyebrow">03 / PROFILE</span><div class="profilecopy"><h2 class="reveal">SAKAMOTO<br>MARIN</h2><p class="reveal">SAKAMOTO MARIN is an oil painter based in Fukuoka, Japan. Her practice examines cellular structures, tissue and the fragile boundary between growth and decay.</p><p class="reveal">Drawing on an interest in microscopic observation and the language of pathology, she approaches painting as a material process in which images emerge, accumulate and dissolve.</p><p class="jp reveal">福岡を拠点に活動する油彩画家。細胞や組織、生命と意識を主題に、絵画の物質性とイメージの生成・蓄積・崩壊を探究する。</p><div class="mono">BASED IN FUKUOKA, JAPAN<br>OIL PAINTING / CONTEMPORARY ART</div></div></div></section>
+<section class="section" id="works"><div class="workshead"><div><span class="eyebrow">04 / SELECTED WORKS</span><h2>Selected<br>works.</h2></div><span class="note mono">OIL ON CANVAS<br>2024 — 2026</span></div><div class="worksrail" id="worksRail">
+<article class="work"><div class="workimage"><img src="work-002.webp" alt="Oil painting MS-002" loading="lazy"></div><div class="workmeta"><span>MS—002</span><span>OIL ON CANVAS</span></div><h3>Untitled / Cellular Study</h3></article>
+<article class="work"><div class="workimage"><img src="work-003.webp" alt="Oil painting MS-003" loading="lazy"></div><div class="workmeta"><span>MS—003</span><span>OIL ON CANVAS</span></div><h3>Untitled / Tissue Study</h3></article>
+<article class="work"><div class="workimage"><img src="work-004.jpeg" alt="Oil painting MS-004" loading="lazy"></div><div class="workmeta"><span>MS—004</span><span>OIL ON CANVAS</span></div><h3>Untitled / Form Study</h3></article>
+<article class="work"><div class="workimage"><img src="work-005-fire-band.jpg" alt="Oil painting MS-005" loading="lazy"></div><div class="workmeta"><span>MS—005</span><span>OIL ON CANVAS</span></div><h3>Untitled / Fire Band</h3></article>
+<article class="work"><div class="workimage"><img src="work-006-red-landscape.jpg" alt="Oil painting MS-006" loading="lazy"></div><div class="workmeta"><span>MS—006</span><span>OIL ON CANVAS</span></div><h3>Untitled / Red Landscape</h3></article>
+<article class="work"><div class="workimage"><img src="work-007-red-tissue.jpg" alt="Oil painting MS-007" loading="lazy"></div><div class="workmeta"><span>MS—007</span><span>OIL ON CANVAS</span></div><h3>Untitled / Tissue Study</h3></article>
+<article class="work"><div class="workimage"><img src="work-008-cellular-pair.webp" alt="Oil painting MS-008" loading="lazy"></div><div class="workmeta"><span>MS—008</span><span>OIL ON CANVAS</span></div><h3>Untitled / Cellular Pair</h3></article>
+<article class="work"><div class="workimage"><img src="work-009-dark-pair.webp" alt="Oil painting MS-009" loading="lazy"></div><div class="workmeta"><span>MS—009</span><span>OIL ON CANVAS</span></div><h3>Untitled / Dark Pair</h3></article>
+<article class="work"><div class="workimage"><img src="work-010-green-circle.webp" alt="Oil painting MS-010" loading="lazy"></div><div class="workmeta"><span>MS—010</span><span>OIL ON CANVAS</span></div><h3>Untitled / Green Circle</h3></article>
+<article class="work"><div class="workimage"><img src="work-011-blue-circle.webp" alt="Oil painting MS-011" loading="lazy"></div><div class="workmeta"><span>MS—011</span><span>OIL ON CANVAS</span></div><h3>Untitled / Blue Circle</h3></article>
+<article class="work"><div class="workimage"><img src="work-012-green-red-circle.webp" alt="Oil painting MS-012" loading="lazy"></div><div class="workmeta"><span>MS—012</span><span>OIL ON CANVAS</span></div><h3>Untitled / Green-Red Circle</h3></article>
+<article class="work"><div class="workimage"><img src="work-013-red-cell-detail.webp" alt="Oil painting MS-013" loading="lazy"></div><div class="workmeta"><span>MS—013</span><span>OIL ON CANVAS</span></div><h3>Untitled / Cellular Detail</h3></article>
+</div><div class="workend"><a class="link" href="#exhibitions">VIEW EXHIBITIONS ↗</a></div></section>
+<section class="section exhibitions" id="exhibitions"><div class="sectionhead"><span class="eyebrow">05 / EXHIBITIONS</span><span class="note mono">SELECTED<br>2025 — 2026</span></div><div class="exlist"><div class="exrow"><span class="mono">2026</span><span class="exname">Still Me — tresol, Fukuoka, Japan / 10–20 July</span><span class="exkind">SOLO EXHIBITION</span></div><div class="exrow"><span class="mono">2025</span><span class="exname">無常 — Carbon Coffee, Fukuoka, Japan / 1–14 November</span><span class="exkind">SOLO EXHIBITION</span></div></div><div class="archive"><figure><img src="exhibition-still-me-poster.webp" alt="Still Me exhibition poster" loading="lazy"><figcaption>2026 / STILL ME — POSTER</figcaption></figure><figure><img src="exhibition-still-me-reception.jpeg" alt="Still Me reception" loading="lazy"><figcaption>2026 / STILL ME — RECEPTION</figcaption></figure><figure><img src="exhibition-mujou-poster.jpeg" alt="Mujou exhibition poster" loading="lazy"><figcaption>2025 / MUJOU — POSTER</figcaption></figure><figure><img src="exhibition-reception-2025.jpeg" alt="Mujou reception" loading="lazy"><figcaption>2025 / MUJOU — RECEPTION</figcaption></figure></div></section>
+<section class="contact" id="contact"><span class="eyebrow">06 / CONTACT</span><div class="contactmain"><h2 class="contacttitle">Let’s stay<span>in touch.</span></h2><p class="contactnote">For exhibition, collaboration and acquisition enquiries.</p></div><div class="contactbottom mono"><span>SAKAMOTO MARIN</span><span>FUKUOKA, JAPAN</span><span>© 2026</span></div></section>
+</main><footer class="footer mono"><span>SAKAMOTO MARIN / ARTIST</span><a href="#top">BACK TO TOP ↑</a></footer>
+<div class="lens" id="lens" aria-hidden="true"><img src="featured-work.jpeg" alt=""><span class="lenslabel">DETAIL / 2.4×</span></div>
+<script src="script.js" defer></script>
+</body></html>
